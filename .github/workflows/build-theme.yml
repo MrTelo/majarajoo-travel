@@ -1,0 +1,27 @@
+name: Build WordPress theme
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Copy the latest front-end files into the theme
+        run: |
+          cp styles.css wordpress/majarajoo/assets/css/main.css
+          cp script.js wordpress/majarajoo/assets/js/main.js
+
+      - name: Zip the theme
+        run: |
+          cd wordpress
+          zip -r ../majarajoo.zip majarajoo
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: majarajoo-theme
+          path: majarajoo.zip
